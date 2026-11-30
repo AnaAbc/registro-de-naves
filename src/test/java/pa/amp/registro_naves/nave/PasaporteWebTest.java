@@ -11,10 +11,14 @@ import pa.amp.registro_naves.config.SecurityConfig;
 import pa.amp.registro_naves.patente.PatenteController;
 import pa.amp.registro_naves.patente.PatenteService;
 
+import java.nio.charset.StandardCharsets;
+
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.endsWith;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
@@ -35,8 +39,11 @@ class PasaporteWebTest {
         for (String rol : new String[] {"AGENTE_NAVIERO", "FUNCIONARIO_DGMM", "AUDITOR"}) {
             mvc.perform(get("/pasaporte.html").with(user("u-" + rol).roles(rol)))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Pasaporte digital marítimo")))
-                .andExpect(content().string(containsString("Sin validez oficial")));
+                .andExpect(result -> {
+                    String html = result.getResponse().getContentAsString(StandardCharsets.UTF_8);
+                    assertThat(html, containsString("Pasaporte digital marítimo"));
+                    assertThat(html, containsString("Sin validez oficial"));
+                });
         }
     }
 
@@ -48,6 +55,8 @@ class PasaporteWebTest {
 
     @Test
     void sinSesionVaAlLogin() throws Exception {
-        mvc.perform(get("/pasaporte.html")).andExpect(status().is3xxRedirection());
+        mvc.perform(get("/pasaporte.html"))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(header().string("Location", endsWith("/login.html")));
     }
 }

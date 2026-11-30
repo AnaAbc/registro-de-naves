@@ -135,6 +135,7 @@ public class SecurityConfig {
                 .defaultAuthenticationEntryPointFor(
                     new LoginUrlAuthenticationEntryPoint("/login.html"),
                     request -> "/verificar-patente.html".equals(request.getRequestURI())
+                        || "/pasaporte.html".equals(request.getRequestURI())
                 )
             );
 
