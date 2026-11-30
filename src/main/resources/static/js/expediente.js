@@ -48,11 +48,15 @@ async function cargarNave() {
 
   $('abrir-patente').href = '/patente-provisional.html?naveId=' + encodeURIComponent(naveId);
   $('seccion-patente').classList.remove('oculto');
+  // HU-27: el pasaporte se abre solo con una nave que el servidor ya autorizó.
+  $('abrir-pasaporte').href = '/pasaporte.html?naveId=' + encodeURIComponent(naveId);
+  $('tarjeta-pasaporte').classList.remove('oculto');
   return true;
 }
 
 function bloquearTodo() {
   $('tarjeta-nave').classList.add('oculto');
+  $('tarjeta-pasaporte').classList.add('oculto');
   $('seccion-propietarios').classList.add('bloqueado');
   $('seccion-agente').classList.add('bloqueado');
   $('seccion-documentos').classList.add('bloqueado');
