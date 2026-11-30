@@ -83,6 +83,8 @@ public class SecurityConfig {
                 .requestMatchers("/reportes.html").hasAnyRole("FUNCIONARIO_DGMM", "AUDITOR")
                 .requestMatchers("/guia-requisitos.html", "/mis-naves.html").hasRole("AGENTE_NAVIERO")
                 .requestMatchers("/patentes.html", "/patente-provisional.html").hasAnyRole("AGENTE_NAVIERO", "FUNCIONARIO_DGMM", "AUDITOR")
+                // HU-27: pasaporte digital (solo lectura); los datos los siguen protegiendo sus API.
+                .requestMatchers("/pasaporte.html").hasAnyRole("AGENTE_NAVIERO", "FUNCIONARIO_DGMM", "AUDITOR")
                 .anyRequest().authenticated()
             )
 
@@ -133,6 +135,7 @@ public class SecurityConfig {
                 .defaultAuthenticationEntryPointFor(
                     new LoginUrlAuthenticationEntryPoint("/login.html"),
                     request -> "/verificar-patente.html".equals(request.getRequestURI())
+                        || "/pasaporte.html".equals(request.getRequestURI())
                 )
             );
 

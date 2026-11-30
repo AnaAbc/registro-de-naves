@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Navecitas ID: pasaporte digital marítimo de una embarcación, de solo lectura.">
+<meta name="referrer" content="same-origin">
+<title>Pasaporte digital marítimo — Navecitas</title>
+<link rel="preload" href="/css/fuentes/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/sereno.css">
+<link rel="stylesheet" href="/css/responsive.css">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/navegacion.css">
+<link rel="stylesheet" href="/css/pasaporte.css">
+</head>
+<body class="pp-pagina">
+
+<header class="barra barra-nueva">
+  <a class="app-marca" href="/" aria-label="Navecitas, ir al inicio">
+    <span class="app-marca-simbolo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28 24 21l19 7-6 11H11L5 28ZM14 23V13h20v10M21 13V7h6v6M4 43c6-6 10 6 17 0s11 6 17 0 9 2 9 2"/></svg></span>
+    <span class="app-marca-texto"><strong>Navecitas</strong><small>GESTIÓN MARÍTIMA</small></span>
+  </a>
+  <button class="app-menu-boton" id="app-menu-boton" type="button" aria-controls="app-navegacion" aria-expanded="false" aria-label="Abrir menú de navegación">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menú</span>
+  </button>
+  <nav id="app-navegacion" class="app-navegacion" aria-label="Navegación principal"></nav>
+  <span class="derecha app-sesion" id="sesion" aria-label="Cuenta conectada"></span>
+</header>
+
+<main class="pp" id="pasaporte" aria-busy="true">
+  <p class="migas">
+    <a id="pp-volver" href="/expediente.html"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Volver al expediente</span></a>
+  </p>
+
+  <header class="pp-cabecera">
+    <span class="pp-cabecera__icono" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 13.5 12 12l3.5 1.5-1.2 2.5H9.7l-1.2-2.5ZM10.2 12.8V10.5h3.6v2.3M8 18.5c1.2-1 2.6 1 4 0s2.8 1 4 0"/></svg></span>
+    <div>
+      <span class="pp-etiqueta">Navecitas ID</span>
+      <h1 id="pp-titulo">Pasaporte digital marítimo</h1>
+      <p class="pp-sumario">Consulta integral de la embarcación. Solo lectura: los cambios se hacen en el expediente y en la patente provisional.</p>
+    </div>
+  </header>
+
+  <!-- Estado de carga y errores: siempre con texto, no solo color. -->
+  <p class="veredicto pp-estado" id="pp-estado" role="status" aria-live="polite">Cargando el pasaporte de la nave…</p>
+
+  <div id="pp-contenido" class="oculto">
+    <div class="pp-resumen">
+      <!-- Identidad -->
+      <section class="pp-identidad" aria-labelledby="pp-nombre">
+        <div class="pp-identidad__cuerpo">
+          <h2 id="pp-nombre" class="pp-identidad__nombre"></h2>
+          <p class="pp-identidad__id">ID interno: <span id="pp-id" class="pp-cifra"></span></p>
+          <p class="pp-identidad__chip" id="pp-chip-registro"></p>
+          <dl class="pp-identidad__datos">
+            <div><dt>Tipo de nave</dt><dd id="pp-tipo"></dd></div>
+            <div><dt>Servicio</dt><dd id="pp-servicio"></dd></div>
+          </dl>
+        </div>
+        <svg class="pp-identidad__dibujo" viewBox="0 0 120 90" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 52 60 40l42 12-12 22H30L18 52ZM36 44V26h48v18M52 26V14h16v12M60 40v34"/><path d="M8 84c10-8 18 8 28 0s18 8 28 0 18 8 28 0 14 4 20 0"/></svg>
+        <p class="pp-aviso" id="pp-aviso"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5M10 6.2v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Información de carácter académico. Sin validez oficial.</span></p>
+      </section>
+
+      <!-- Estados independientes -->
+      <section class="pp-tarjeta-estado" aria-labelledby="pp-registro-titulo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 28 24 21l19 7-6 11H11L5 28ZM14 23V13h20v10M21 13V7h6v6M4 43c6-6 10 6 17 0s11 6 17 0 9 2 9 2"/></svg>
+        <h2 id="pp-registro-titulo">Registro de nave</h2>
+        <p id="pp-registro-estado"></p>
+        <p class="pp-pista" id="pp-registro-nota"></p>
+      </section>
+
+      <section class="pp-tarjeta-estado" aria-labelledby="pp-patente-titulo">
+        <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 24h14M18 31h14M18 38h9"/></svg>
+        <h2 id="pp-patente-titulo">Patente provisional</h2>
+        <p id="pp-patente-estado"></p>
+        <p class="pp-pista" id="pp-patente-nota"></p>
+        <a class="pp-boton" id="pp-ver-patente" href="/patente-provisional.html">Ver patente</a>
+      </section>
+    </div>
+
+    <div class="pp-secciones">
+      <div class="pp-columna">
+      <details class="pp-seccion" id="pp-seccion-ficha">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg><h2>Ficha técnica</h2></summary>
+        <dl class="pp-ficha" id="pp-ficha"></dl>
+      </details>
+
+      <details class="pp-seccion" id="pp-seccion-documentos">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><h2>Documentación</h2></summary>
+        <div id="pp-documentos"></div>
+      </details>
+      </div>
+
+      <div class="pp-columna">
+
+      <details class="pp-seccion" id="pp-seccion-propietarios" hidden>
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5.2 5.5-5.2s4.9 1.9 5.5 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 13.9c2.4.2 4.1 1.9 4.7 5.1"/></svg><h2>Propietario y agente residente</h2></summary>
+        <div id="pp-personas"></div>
+      </details>
+
+      <details class="pp-seccion" id="pp-seccion-historial">
+        <summary><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h2>Historial administrativo</h2></summary>
+        <div id="pp-historial"></div>
+      </details>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/js/comun.js"></script>
+<script src="/js/pasaporte.js"></script>
+
+<footer class="app-pie"><span>© 2026 Navecitas · Plataforma académica de registro marítimo. Sin validez oficial.</span></footer>
+<script src="/js/navegacion.js" defer></script>
+</body>
+</html>

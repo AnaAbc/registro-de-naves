@@ -1,0 +1,214 @@
+/* Navecitas ID (HU-27): pasaporte digital marítimo.
+   Todo va bajo .pp / .pp-pagina para no tocar otras pantallas.
+   Paleta del sistema: #134C57 (muro), #167884 (agua), #125E69 (agua hondo). */
+
+.pp-pagina {
+  --pp-muro: #134c57;
+  --pp-agua: #167884;
+  --pp-hondo: #125e69;
+  --pp-claro: #e8f4f3;
+  --pp-filete: #dde9e7;
+  --pp-tinta: #22383d;
+  --pp-suave: #5a6f74;
+  --pp-ok: #1d6b3f;        --pp-ok-fondo: #e4f4ea;
+  --pp-info: #125e69;      --pp-info-fondo: #e2f1f2;
+  --pp-aviso: #7a4b00;     --pp-aviso-fondo: #fdf0d8;
+  --pp-alto: #a12828;      --pp-alto-fondo: #fbe6e4;
+  --pp-neutro: #4c5d61;    --pp-neutro-fondo: #eef2f2;
+}
+
+.pp { font-family: var(--font-main); color: var(--pp-tinta); }
+.pp [hidden] { display: none !important; }
+.pp h1, .pp h2 { font-family: var(--font-main); }
+.pp .pp-cifra { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.pp .pp-pista { color: var(--pp-suave); font-size: .9rem; line-height: 1.5; margin: 6px 0 0; }
+.pp .pp-pista:empty { display: none; }
+.pp .pp-no-disponible { color: var(--pp-neutro); background: var(--pp-neutro-fondo); border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; }
+.pp .pp-falta { color: var(--pp-suave); font-style: italic; }
+
+/* ---------- Cabecera ---------- */
+.pp-cabecera { display: flex; gap: 16px; align-items: flex-start; margin: 4px 0 22px; }
+.pp-cabecera__icono {
+  flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--pp-muro); color: #fff;
+}
+.pp-cabecera__icono svg { width: 30px; height: 30px; }
+.pp-etiqueta { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--pp-agua); }
+.pp-cabecera h1 { margin: 2px 0 6px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -.02em; color: var(--pp-muro); line-height: 1.15; }
+.pp-sumario { margin: 0; color: var(--pp-suave); max-width: 62ch; line-height: 1.55; }
+.pp .pp-estado { margin: 0 0 18px; }
+
+/* ---------- Etiquetas de estado (texto + icono, nunca solo color) ---------- */
+.pp-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 999px;
+  font-weight: 700; font-size: .9rem; line-height: 1.2;
+  color: var(--pp-neutro); background: var(--pp-neutro-fondo); border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 28%, transparent);
+}
+.pp-chip svg { width: 16px; height: 16px; flex: none; }
+.pp-chip[data-tono="ok"]    { color: var(--pp-ok);    background: var(--pp-ok-fondo); }
+.pp-chip[data-tono="info"]  { color: var(--pp-info);  background: var(--pp-info-fondo); }
+.pp-chip[data-tono="aviso"] { color: var(--pp-aviso); background: var(--pp-aviso-fondo); }
+.pp-chip[data-tono="alto"]  { color: var(--pp-alto);  background: var(--pp-alto-fondo); }
+
+/* ---------- Botones ---------- */
+.pp .pp-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding: 10px 18px; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer;
+  background: var(--pp-agua); color: #fff; border: 1px solid var(--pp-agua); font: inherit; font-weight: 700;
+}
+.pp .pp-boton:hover { background: var(--pp-hondo); border-color: var(--pp-hondo); }
+.pp .pp-boton--secundario { background: #fff; color: var(--pp-hondo); border-color: var(--pp-filete); }
+.pp .pp-boton--secundario:hover { background: var(--pp-claro); border-color: var(--pp-agua); }
+.pp .pp-boton:focus-visible, .pp summary:focus-visible, .pp a:focus-visible {
+  outline: 3px solid #14737e; outline-offset: 3px;
+}
+
+/* ---------- Resumen: identidad + registro + patente ---------- */
+.pp-resumen {
+  display: grid; gap: 18px; margin-bottom: 18px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.pp-identidad, .pp-tarjeta-estado, .pp-seccion {
+  background: #fff; border: 1px solid var(--pp-filete); border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(18, 69, 77, .055);
+}
+
+.pp-identidad {
+  position: relative; overflow: hidden; color: #fff; padding: 24px 26px 18px;
+  background: linear-gradient(135deg, var(--pp-muro) 0%, var(--pp-hondo) 60%, var(--pp-agua) 100%);
+  border-color: transparent; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px;
+}
+.pp-identidad__nombre { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 800; color: #fff; overflow-wrap: anywhere; }
+.pp-identidad__id { margin: 4px 0 10px; color: #cfe9ec; font-size: .95rem; }
+.pp-identidad__id .pp-cifra { color: #fff; font-weight: 800; }
+.pp-identidad__chip { margin: 0 0 14px; }
+.pp-identidad__chip .pp-chip { background: #fff; }
+.pp-identidad__datos { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.pp-identidad__datos dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: #bfe0e4; }
+.pp-identidad__datos dd { margin: 2px 0 0; font-weight: 700; color: #fff; }
+.pp-identidad__dibujo { width: 120px; height: 90px; color: rgba(255, 255, 255, .55); align-self: center; }
+.pp-aviso {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, .22); color: #e3f3f4; font-size: .86rem;
+}
+.pp-aviso svg { width: 18px; height: 18px; flex: none; }
+
+.pp-tarjeta-estado { padding: 20px 20px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pp-tarjeta-estado > svg { width: 38px; height: 38px; color: var(--pp-agua); margin-bottom: 4px; }
+.pp-tarjeta-estado h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; color: var(--pp-muro); }
+.pp-tarjeta-estado p { margin: 0; }
+.pp-tarjeta-estado .pp-boton { margin-top: auto; }
+.pp-tarjeta-estado .pp-pista + .pp-boton, .pp-tarjeta-estado p + .pp-boton { margin-top: 14px; }
+
+/* ---------- Secciones ---------- */
+.pp-secciones { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.pp-seccion { padding: 0; }
+.pp-seccion > summary {
+  display: flex; align-items: center; gap: 10px; padding: 16px 20px; cursor: pointer; list-style: none;
+  border-radius: 16px; min-height: 44px;
+}
+.pp-seccion > summary::-webkit-details-marker { display: none; }
+.pp-seccion > summary::after {
+  content: ""; margin-left: auto; width: 10px; height: 10px; flex: none;
+  border-right: 2px solid var(--pp-agua); border-bottom: 2px solid var(--pp-agua);
+  transform: rotate(45deg); transition: transform .15s ease;
+}
+.pp-seccion[open] > summary::after { transform: rotate(-135deg); }
+.pp-seccion > summary svg { width: 22px; height: 22px; color: var(--pp-agua); flex: none; }
+.pp-seccion > summary h2 { margin: 0; font-size: 1.08rem; font-weight: 800; color: var(--pp-muro); }
+.pp-seccion[open] > summary { border-bottom: 1px solid var(--pp-filete); border-radius: 16px 16px 0 0; }
+.pp-seccion > :not(summary) { padding: 16px 20px 20px; }
+
+/* Ficha técnica y personas: pares nombre/valor */
+.pp-ficha, .pp-personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.pp-ficha > div, .pp-personas > div { padding: 9px 0; border-bottom: 1px solid var(--pp-filete); min-width: 0; }
+.pp-ficha dt, .pp-personas dt { font-size: .8rem; color: var(--pp-suave); }
+.pp-ficha dd, .pp-personas dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+.pp-personas { grid-template-columns: minmax(0, 1fr); }
+
+/* Documentación */
+.pp-docs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+.pp-docs__general { display: flex; flex-direction: column; gap: 6px; }
+.pp-docs__rotulo { font-size: .8rem; color: var(--pp-suave); }
+.pp-docs__conteo { display: flex; gap: 10px; margin: 0; }
+.pp-docs__conteo > div { min-width: 82px; text-align: center; padding: 8px 10px; border-radius: 10px; background: var(--pp-claro); }
+.pp-docs__conteo dt { font-size: .78rem; color: var(--pp-suave); }
+.pp-docs__conteo dd { margin: 0; font-size: 1.35rem; font-weight: 800; color: var(--pp-muro); }
+.pp-lista-titulo { margin: 12px 0 4px; font-weight: 700; font-size: .92rem; }
+.pp-lista { margin: 0; padding-left: 20px; }
+.pp-lista li { margin: 2px 0; }
+#pp-documentos > .pp-boton { margin-top: 14px; }
+
+/* Historial (línea de tiempo) */
+.pp-historial { list-style: none; margin: 0; padding: 0; position: relative; }
+.pp-historial::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--pp-filete); }
+.pp-evento { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; }
+.pp-evento__punto {
+  flex: none; width: 16px; height: 16px; border-radius: 50%; margin-top: 3px; z-index: 1;
+  background: #fff; border: 3px solid var(--pp-agua);
+}
+.pp-evento[data-origen="patente"] .pp-evento__punto { border-color: var(--pp-muro); background: var(--pp-claro); }
+.pp-evento__texto { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.pp-evento__texto b { font-weight: 700; overflow-wrap: anywhere; }
+.pp-evento__texto span { font-size: .86rem; color: var(--pp-suave); }
+.pp-evento__origen {
+  flex: none; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--pp-hondo); background: var(--pp-claro); padding: 3px 8px; border-radius: 999px;
+}
+.pp-evento--extra { display: none; }
+.pp-historial--completo .pp-evento--extra { display: flex; }
+#pp-ver-historial { margin-top: 12px; }
+
+/* Ficha y documentación a la izquierda; personas e historial a la derecha. */
+.pp-columna { display: grid; gap: 18px; align-content: start; min-width: 0; }
+
+/* ---------- Tableta (768–1100) ---------- */
+@media (max-width: 1100px) {
+  .pp-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-identidad { grid-column: 1 / -1; }
+}
+
+/* ---------- Móvil (≤767): una columna y secciones desplegables ---------- */
+@media (max-width: 767px) {
+  .pp-cabecera { gap: 12px; margin-bottom: 16px; }
+  .pp-cabecera__icono { width: 46px; height: 46px; border-radius: 12px; }
+  .pp-cabecera__icono svg { width: 24px; height: 24px; }
+  .pp-resumen, .pp-secciones, .pp-columna { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pp-identidad { padding: 20px 18px 14px; grid-template-columns: minmax(0, 1fr); }
+  .pp-identidad__dibujo { position: absolute; right: 12px; top: 14px; width: 78px; height: 58px; opacity: .45; }
+  .pp-identidad__nombre { padding-right: 70px; }
+  .pp-tarjeta-estado { padding: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 4px; align-items: center; }
+  .pp-tarjeta-estado > svg { width: 32px; height: 32px; margin: 0; grid-row: 1 / span 2; }
+  .pp-tarjeta-estado h2 { margin: 0; }
+  .pp-tarjeta-estado > :not(svg):not(h2) { grid-column: 1 / -1; }
+  .pp-tarjeta-estado .pp-boton { width: 100%; }
+  .pp-seccion > summary { padding: 14px 16px; }
+  .pp-seccion > :not(summary) { padding: 14px 16px 18px; }
+  .pp-docs { flex-direction: column; align-items: stretch; }
+  .pp-docs__conteo > div { flex: 1; min-width: 0; }
+  #pp-documentos > .pp-boton, #pp-ver-historial { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .pp-ficha { grid-template-columns: minmax(0, 1fr); }
+  .pp-cabecera .pp-sumario { font-size: .92rem; }
+}
+
+@media (max-width: 359px) {
+  .pp-cabecera__icono { display: none; }
+  .pp-identidad__dibujo { display: none; }
+  .pp-identidad__nombre { padding-right: 0; }
+  .pp-evento__origen { display: none; }
+  .pp-docs__conteo { gap: 6px; }
+  .pp-docs__conteo dd { font-size: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-seccion > summary::after { transition: none; }
+}
+
+@media print {
+  .pp-seccion > :not(summary) { display: block !important; }
+  .pp .pp-boton { display: none; }
+}
