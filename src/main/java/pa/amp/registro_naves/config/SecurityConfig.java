@@ -127,16 +127,23 @@ public class SecurityConfig {
             )
 
             // Las llamadas a la API sin sesion reciben HTTP 401.
-            .exceptionHandling(ex -> ex
-                .defaultAuthenticationEntryPointFor(
-                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
-                    ES_API
-                )
-                .defaultAuthenticationEntryPointFor(
-                    new LoginUrlAuthenticationEntryPoint("/login.html"),
-                    request -> "/verificar-patente.html".equals(request.getRequestURI())
-                )
-            );
+            
+        .exceptionHandling(ex -> ex
+            // Las API sin sesión devuelven HTTP 401.
+            .defaultAuthenticationEntryPointFor(
+                new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
+                ES_API
+            )
+
+            // Las páginas protegidas redirigen al login.
+            .defaultAuthenticationEntryPointFor(
+                new LoginUrlAuthenticationEntryPoint("/login.html"),
+                request ->
+                    "/verificar-patente.html".equals(request.getRequestURI())
+                    || "/pasaporte.html".equals(request.getRequestURI())
+            )
+        );
+
 
         return http.build();
     }

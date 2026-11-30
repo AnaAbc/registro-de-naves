@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TestCaseEntity>
+   <description></description>
+   <name>TC_HU27_03_Restricciones_Identificadores_Invalidos</name>
+   <tag></tag>
+   <integratedEntity>
+      <productName>TESTOPS</productName>
+      <properties>
+         <entry>
+            <key>createdByName</key>
+            <value>Joaquin Concepcion Lozano</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByName</key>
+            <value>Joaquin Concepcion Lozano</value>
+         </entry>
+         <entry>
+            <key>createdByUuid</key>
+            <value>7bee1cfb-4577-43a8-826e-329890072d8d</value>
+         </entry>
+         <entry>
+            <key>lastModifiedByUuid</key>
+            <value>7bee1cfb-4577-43a8-826e-329890072d8d</value>
+         </entry>
+      </properties>
+      <type>TESTCASE</type>
+   </integratedEntity>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
+   <testCaseGuid>aafd8ffc-4b6e-4b84-8df9-e1a74b8cafe4</testCaseGuid>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>baab8c0c-3d24-43e4-a9f8-25a40d615a16</variableId>
+   </variableLinks>
+   <variableLinks>
+      <testDataLinkId></testDataLinkId>
+      <type>DEFAULT</type>
+      <value></value>
+      <variableId>02d4e499-39b2-4747-bfa9-b80eb0a01663</variableId>
+   </variableLinks>
+   <variable>
+      <defaultValue>'admin@navesitas.pa'</defaultValue>
+      <description></description>
+      <id>baab8c0c-3d24-43e4-a9f8-25a40d615a16</id>
+      <masked>false</masked>
+      <name>correoAdmin</name>
+   </variable>
+   <variable>
+      <defaultValue>'agente@navesitas.pa'</defaultValue>
+      <description></description>
+      <id>02d4e499-39b2-4747-bfa9-b80eb0a01663</id>
+      <masked>false</masked>
+      <name>correoAgente</name>
+   </variable>
+</TestCaseEntity>
