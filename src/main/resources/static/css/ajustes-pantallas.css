@@ -140,18 +140,37 @@ body.portada {
 .portada .workflow-section, .portada .voices-section { padding-block: clamp(36px, 6vw, 76px); }
 .portada .section-heading-row { margin-top: 0; }
 .portada .workflow-grid article { min-height: 0; }
+.portada .workflow-grid .step-icon { margin-bottom: 18px; }
 .portada .workflow-grid h3 { margin-top: 0; }
-.portada .workflow-grid p, .portada .section-note { color: #476369; }
+.portada .workflow-grid p { color: #476369; }
+
+.portada .voices-section {
+  margin-top: clamp(24px, 4vw, 52px);
+  background: linear-gradient(180deg, #e1f1ed 0 58%, #f6faf9 58%);
+  border: 1px solid #e0eeeb;
+  border-radius: 18px;
+}
+
+.portada .voices-section h2 { margin: 0 0 clamp(24px, 4vw, 42px); }
 
 .portada .voice-card {
   margin: 0;
   min-height: 0;
-  gap: 16px;
+  gap: 10px;
   color: #365a60;
 }
 
-.portada .voice-card blockquote { margin: 0; flex: 1; line-height: 1.55; }
-.portada .voice-card figcaption { font-size: .85rem; font-weight: 700; }
+.portada .voice-card .role-icon {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 5px;
+  font-size: .95rem;
+}
+
+.portada .voice-card:nth-child(2) .role-icon { background: #f3ead5; color: #665223; }
+.portada .voice-card:nth-child(3) .role-icon { background: #e7edf8; color: #405581; }
+.portada .voice-card h3 { margin: 0; font-size: 1.08rem; }
+.portada .voice-card > p { margin: 0; flex: none; }
 
 @media (max-width: 767px) {
   .portada .hero { min-height: 510px; }
