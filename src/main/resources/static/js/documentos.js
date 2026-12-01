@@ -17,6 +17,13 @@ const TIPOS_DOCUMENTO = [
   { valor: 'SMC',                   nombre: 'Gestión de la seguridad (SMC)' }
 ];
 
+const PISTAS_DOCUMENTO = Object.freeze({
+  CERTIFICADO_PROPIEDAD: 'Adjunte el respaldo de propiedad. Deben leerse la nave, el titular y la referencia del documento.',
+  PODER_NOTARIAL: 'Adjunte el poder que respalda la designación. Deben leerse el titular, la persona designada y la fecha.',
+  ITC: 'Adjunte el Certificado Internacional de Arqueo de la nave, con sus valores GT y NT.',
+  SMC: 'Adjunte el Certificado de Gestión de la Seguridad emitido para la nave, con las páginas y refrendos correspondientes.'
+});
+
 const NOMBRE_ESTADO = {
   FALTANTE:  'Faltante',
   PENDIENTE: 'Pendiente',
@@ -82,6 +89,13 @@ function etiquetaEstado(estado) {
 function actualizarCamaraDocumentos() {
   const abierta = tienePropietarios && tieneAgente;
   $('campos-documento').disabled = !abierta;
+  const aviso = $('cerrojo-documentos');
+  if (abierta) return;
+
+  const faltantes = [];
+  if (!tienePropietarios) faltantes.push('registre al menos un propietario en el paso 3');
+  if (!tieneAgente) faltantes.push('designe al agente residente en el paso 4');
+  aviso.textContent = 'Para habilitar la carga, ' + faltantes.join(' y ') + '.';
 }
 
 // ---------------------------------------------------------------
@@ -354,8 +368,8 @@ function requisitoDe(tipo) {
 
 function detalleAplicabilidad(tipo) {
   const r = requisitoDe(tipo);
-  return r ? '<span class="pista">' + escapar(NOMBRE_APLICABILIDAD[r.estado] || r.estado)
-    + ': ' + escapar(r.explicacion) + '</span>' : '';
+  return r ? '<div class="pista">' + escapar(NOMBRE_APLICABILIDAD[r.estado] || r.estado)
+    + ': ' + escapar(r.explicacion) + '</div>' : '';
 }
 
 function pintarRequisitos() {
@@ -416,8 +430,11 @@ $('lista-documentos').addEventListener('click', (e) => {
 
 /** Si ya hay un documento de ese tipo, avisa que la carga crea una version nueva. */
 function avisarVersion() {
+  const tipo = $('d-tipo').value;
+  $('pista-tipo-documento').textContent =
+    PISTAS_DOCUMENTO[tipo] || 'Seleccione un tipo para ver qué PDF corresponde.';
   const nota = $('nota-version');
-  const actual = versionesVigentes[$('d-tipo').value];
+  const actual = versionesVigentes[tipo];
   nota.textContent = actual
     ? 'Ya hay versión ' + actual + '. Esta carga crea la versión ' + (actual + 1)
       + ' y la anterior queda en el historial.'
