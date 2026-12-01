@@ -292,8 +292,7 @@
     <!-- HU-07: carga -->
     <form id="form-documento" class="subformulario" novalidate>
       <p class="cerrojo" id="cerrojo-documentos">
-        Se habilita cuando la nave tenga al menos un propietario y un agente
-        residente designado
+        Para cargar documentos, registre al menos un propietario y designe al agente residente.
       </p>
       <fieldset id="campos-documento">
         <legend>Cargar un documento</legend>
@@ -301,13 +300,14 @@
         <div class="rejilla">
           <div>
             <label for="d-tipo">Tipo de documento</label>
-            <select id="d-tipo" name="tipo">
+            <select id="d-tipo" name="tipo" aria-describedby="pista-tipo-documento nota-version">
               <option value="">Seleccione</option>
               <option value="CERTIFICADO_PROPIEDAD">Certificado de propiedad</option>
               <option value="PODER_NOTARIAL">Poder notarial</option>
               <option value="ITC">Certificado de arqueo (ITC)</option>
               <option value="SMC">Gestión de la seguridad (SMC)</option>
             </select>
+            <p class="pista" id="pista-tipo-documento" aria-live="polite">Seleccione un tipo para ver qué PDF corresponde.</p>
             <span class="pista nota-version" id="nota-version"></span>
             <span class="error-campo" data-error="tipo"></span>
           </div>

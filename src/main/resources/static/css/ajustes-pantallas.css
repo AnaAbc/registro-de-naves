@@ -115,3 +115,46 @@ body.pagina-acceso .tarjeta .acciones { margin-top: 14px; }
   .portada .landing-main { overflow-y:auto; }
   .portada .hero { min-height: 390px; }
 }
+
+/* La portada usa el desplazamiento de la página para mostrar las secciones debajo del hero. */
+body.portada {
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+}
+
+.portada .landing-main {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.portada .hero {
+  height: auto;
+  min-height: clamp(480px, 76vh, 700px);
+}
+
+.portada .intro { padding-block: clamp(42px, 7vw, 90px); }
+.portada .intro p { margin: 0 0 12px; color: #476369; }
+.portada .workflow-section, .portada .voices-section { padding-block: clamp(36px, 6vw, 76px); }
+.portada .section-heading-row { margin-top: 0; }
+.portada .workflow-grid article { min-height: 0; }
+.portada .workflow-grid h3 { margin-top: 0; }
+.portada .workflow-grid p, .portada .section-note { color: #476369; }
+
+.portada .voice-card {
+  margin: 0;
+  min-height: 0;
+  gap: 16px;
+  color: #365a60;
+}
+
+.portada .voice-card blockquote { margin: 0; flex: 1; line-height: 1.55; }
+.portada .voice-card figcaption { font-size: .85rem; font-weight: 700; }
+
+@media (max-width: 767px) {
+  .portada .hero { min-height: 510px; }
+  .portada .landing-header { height: auto; padding-inline: 12px; }
+  .portada .header-login { padding-inline: 10px; gap: 6px; }
+}
