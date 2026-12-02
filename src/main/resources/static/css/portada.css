@@ -30,7 +30,7 @@
 .portada .btn svg{width:18px;height:18px}
 .landing-main{max-width:1370px;padding:0 30px 80px;margin:auto}
 .hero{min-height:638px;position:relative;border-radius:22px;overflow:hidden;isolation:isolate;background:#0e4657;display:flex;align-items:center;justify-content:flex-end}
-.hero-photo{position:absolute;inset:0;z-index:-3;background:url('/css/imagenes/hero-navesitas.png') 44% center/cover no-repeat}
+.hero-photo{position:absolute;inset:0;z-index:-3;background:url('/css/imagenes/hero-navesitas-escritorio.webp') 44% center/cover no-repeat}
 .hero::before{position:absolute;inset:0;z-index:-2;content:"";background:rgba(4,33,44,.36)}
 .hero::after{position:absolute;inset:auto 0 0;height:2px;z-index:-1;content:"";background:#89cfd0b3}
 .hero-copy{width:min(53%,650px);padding:65px clamp(35px,5.3vw,90px) 64px 10px;color:#fff;z-index:2}
@@ -166,6 +166,7 @@
 .portada .hero-underbar, .portada .hero-caption { display:none; }
 
 @media (max-width: 767px) {
+  .portada .hero-photo { background-image: url('/css/imagenes/hero-navesitas-movil.webp'); }
   .portada .hero-benefits {
     inset: auto clamp(12px,3.5vw,22px) 14px;
     display: flex;

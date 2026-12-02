@@ -7,7 +7,7 @@ This update keeps the original Spring Boot (Java 21) application and all functio
 - `src/main/resources/static/index.html`: replacement landing page, using the image supplied by the project owner, with navigation, a 2-CTA hero, asymmetric feature cards, workflows, role-perspective cards, role-based access cards, final CTA, SEO/Open Graph tags, and footer.
 - `src/main/resources/static/css/portada.css`: new, responsive landing styles with subtle CSS-only motion.
 - `src/main/resources/static/css/sereno.css`: additive visual layer shared by the 11 other pages. The original `app.css` is unchanged.
-- `src/main/resources/static/css/imagenes/hero-navesitas.png`: the uploaded vessel photo.
+- `src/main/resources/static/css/imagenes/hero-navesitas-*.webp`: vessel photo for desktop and mobile. The JPEG variant is used when sharing the page.
 - `src/main/resources/static/css/imagenes/ship-icon.svg`: line-art ship symbol.
 - `src/main/resources/static/favicon.svg`: site icon.
 - All 11 existing operational pages import `sereno.css`; login and account creation also show a photo panel with translucent backdrop blur. Common footers are visual additions.

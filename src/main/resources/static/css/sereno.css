@@ -101,7 +101,7 @@ body.pagina-acceso { display:grid; grid-template-columns:minmax(0,1.06fr) minmax
 .pagina-acceso .barra { grid-column:1/-1; z-index:2; }
 .pagina-acceso .acceso-visual { position:relative; min-height:calc(100dvh - 82px); grid-column:1; grid-row:2;
   display:flex; align-items:flex-end; padding:clamp(30px,6vw,90px); isolation:isolate; overflow:hidden; color:#fff;
-  background:#074f5d url('/css/imagenes/hero-navesitas.png') 34% center/cover no-repeat; }
+  background:#074f5d url('/css/imagenes/hero-navesitas-escritorio.webp') 34% center/cover no-repeat; }
 .pagina-acceso .acceso-visual::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(4,31,44,.3); }
 .pagina-acceso .acceso-visual::after { content:""; position:absolute; z-index:-1; right:-100px; bottom:-100px;
   width:300px; height:300px; border-radius:50%; border:1px solid #ffffff38; box-shadow:0 0 0 70px #ffffff06; }
