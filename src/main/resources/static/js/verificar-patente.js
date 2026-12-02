@@ -43,7 +43,7 @@
       document.getElementById('estado').textContent = datos.estado ?? '';
       document.getElementById('vigencia').textContent = datos.vigencia ?? '';
       datosCaja.classList.remove('oculto');
-      aviso.textContent = 'Emisión encontrada en Navecitas. Compara el número y la fecha con el documento académico.';
+      aviso.textContent = 'Emisión encontrada en Navecitas. Compara el número y la fecha con el PDF de la patente.';
     } catch (_) {
       if (actual === numeroConsulta)
         aviso.textContent = 'No fue posible consultar el sistema. Intenta nuevamente; no se ha confirmado la autenticidad.';

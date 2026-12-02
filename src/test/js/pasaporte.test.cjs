@@ -259,7 +259,7 @@ test('historial largo: muestra 6 y ofrece "Ver historial completo"', async () =>
 
 test('el aviso académico está siempre en la página', () => {
   const html = fs.readFileSync('src/main/resources/static/pasaporte.html', 'utf8');
-  assert.match(html, /id="pp-aviso"[\s\S]*Información de carácter académico\. Sin validez oficial\./);
+  assert.match(html, /id="pp-aviso"[\s\S]*Consulta del expediente marítimo\. Sin validez oficial\./);
   const expediente = fs.readFileSync('src/main/resources/static/expediente.html', 'utf8');
   assert.match(expediente, /id="tarjeta-pasaporte"/);
   assert.ok(expediente.indexOf('id="tarjeta-pasaporte"') > expediente.indexOf('id="tarjeta-nave"'));

@@ -55,7 +55,7 @@
   <!-- ============ HU-27: Navecitas ID (pasaporte digital, solo lectura) ============ -->
   <section class="tarjeta oculto" id="tarjeta-pasaporte" aria-labelledby="titulo-pasaporte">
     <h3 id="titulo-pasaporte">Navecitas ID · Pasaporte digital</h3>
-    <p>Resumen de la nave en una sola pantalla: identidad, registro, patente, documentación e historial. Solo lectura. Sin validez oficial.</p>
+    <p>Consulta la ficha de la nave, el estado del registro, la patente provisional, los documentos y el historial del expediente.</p>
     <a class="boton" id="abrir-pasaporte" href="/pasaporte.html">Ver pasaporte digital</a>
   </section>
 
@@ -182,10 +182,11 @@
         </div>
 
         <fieldset>
-          <legend>Poder <span class="pista">(referencia; el archivo se adjunta en HU-07)</span></legend>
+          <legend>Poder notarial</legend>
+          <p class="pista">Completa los datos tal como aparecen en el poder. Tras designar al agente residente, adjunta el PDF como <strong>Poder notarial</strong> en <a href="#seccion-documentos">Documentos</a>.</p>
           <div class="rejilla tres">
             <div>
-              <label for="a-poderNumero">Número</label>
+              <label for="a-poderNumero">Número del poder</label>
               <input type="text" id="a-poderNumero" maxlength="60" placeholder="PG-2026-001">
               <span class="error-campo" data-error="poderNumero"></span>
             </div>
