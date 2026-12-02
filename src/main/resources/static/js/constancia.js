@@ -11,7 +11,7 @@ $('btn-constancia').addEventListener('click', async () => {
   const aviso = $('aviso-constancia');
   ocultar(aviso);
   try {
-    const respuesta = await fetch('/api/naves/' + encodeURIComponent(naveId) + '/constancia', {
+    const respuesta = await fetch('/api/naves/' + encodeURIComponent(naveId) + '/constancia/consulta', {
       credentials: 'same-origin', headers: { Accept: 'application/pdf, application/json' }
     });
     if (respuesta.status === 401) {
@@ -30,13 +30,13 @@ $('btn-constancia').addEventListener('click', async () => {
     const url = URL.createObjectURL(archivo);
     const enlace = document.createElement('a');
     enlace.href = url;
-    enlace.download = 'constancia-registro-' + naveId + '.pdf';
+    enlace.download = 'constancia-registro-' + naveId + '-consulta.pdf';
     document.body.appendChild(enlace);
     enlace.click();
     enlace.remove();
     // Se conserva la URL hasta que el navegador haya iniciado la descarga.
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    mostrar(aviso, 'libre', 'Constancia de registro descargada.');
+    mostrar(aviso, 'libre', 'Copia de consulta descargada.');
   } catch (error) {
     mostrar(aviso, 'ocupado', 'No se pudo descargar la constancia. Revise la conexión e intente de nuevo.');
   } finally {

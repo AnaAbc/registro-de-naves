@@ -126,7 +126,41 @@ class ConstanciaRegistroIntegrationTest {
     }
     @Test void sinSesion401() throws Exception {
         mvc.perform(get(ruta())).andExpect(status().isUnauthorized());
+        mvc.perform(get(ruta() + "/consulta")).andExpect(status().isUnauthorized());
         assertThat(constancias.existsById(nave.getId())).isFalse();
+    }
+
+    @Test void copiasIdentificanLaCuentaYConservanOriginalYHash() throws Exception {
+        byte[] original = descargar(AGENTE);
+        var guardado = constancias.findById(nave.getId()).orElseThrow();
+        String hashOriginal = guardado.getHashSha256();
+        var agente = descargarConsulta(AGENTE, hashOriginal);
+        var revisor = descargarConsulta(DGMM, hashOriginal);
+        assertThat(agente.getHeader("X-Referencia-Descarga"))
+                .isNotEqualTo(revisor.getHeader("X-Referencia-Descarga"));
+        assertThat(descargar(AGENTE)).isEqualTo(original);
+        assertThat(constancias.findById(nave.getId()).orElseThrow().getHashSha256()).isEqualTo(hashOriginal);
+    }
+
+    private org.springframework.mock.web.MockHttpServletResponse descargarConsulta(String correo, String hashOriginal)
+            throws Exception {
+        var respuesta = mvc.perform(get(ruta() + "/consulta").with(user(correo)))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                .andExpect(header().string("Cache-Control", "no-store"))
+                .andExpect(header().string("X-Original-SHA256", hashOriginal))
+                .andExpect(header().string("Content-Disposition", containsString("-consulta.pdf")))
+                .andReturn().getResponse();
+        byte[] copia = respuesta.getContentAsByteArray();
+        String hashCopia = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(copia));
+        assertThat(respuesta.getHeader("X-Content-SHA256")).isEqualTo(hashCopia).isNotEqualTo(hashOriginal);
+        var referencia = UUID.fromString(respuesta.getHeader("X-Referencia-Descarga"));
+        Long usuarioId = usuarios.findByCorreoIgnoreCase(correo).orElseThrow().getId();
+        try (var pdf = Loader.loadPDF(copia)) {
+            assertThat(new PDFTextStripper().getText(pdf))
+                    .contains(nave.getNombre(), "COPIA DE CONSULTA", "Usuario U-" + usuarioId, referencia.toString());
+        }
+        return respuesta;
     }
     @ParameterizedTest @ValueSource(strings={"admin@navesitas.pa", "agente-ajeno-hu15@example.com"})
     void otrosReciben403InclusoAntesDeAprobar(String correo) throws Exception {
@@ -135,6 +169,7 @@ class ConstanciaRegistroIntegrationTest {
             otro.setNombreCompleto("Agente ajeno"); otro.setPasswordHash("no-usado"); usuarios.saveAndFlush(otro);
         }
         mvc.perform(get(ruta()).with(user(correo))).andExpect(status().isForbidden());
+        mvc.perform(get(ruta() + "/consulta").with(user(correo))).andExpect(status().isForbidden());
         tramite.cambiarA(EstadoTramite.EN_REVISION); tramites.flush();
         mvc.perform(get(ruta()).with(user(correo))).andExpect(status().isForbidden());
         assertThat(constancias.existsById(nave.getId())).isFalse();
@@ -147,6 +182,7 @@ class ConstanciaRegistroIntegrationTest {
     void cualquierEstadoNoAprobado409SinCrearConstancia(EstadoTramite estado) throws Exception {
         tramite.cambiarA(estado); tramites.flush();
         mvc.perform(get(ruta()).with(user(AGENTE))).andExpect(status().isConflict());
+        mvc.perform(get(ruta() + "/consulta").with(user(AGENTE))).andExpect(status().isConflict());
         assertThat(constancias.existsById(nave.getId())).isFalse();
     }
     @Test void inexistente404EIdInvalido400() throws Exception {
@@ -175,6 +211,7 @@ class ConstanciaRegistroIntegrationTest {
         jdbc.update("update constancias_registro set hash_sha256=? where nave_id=?", "0".repeat(64), nave.getId()); em.clear();
         mvc.perform(get(ruta()).with(user(AGENTE))).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.mensaje", containsString("integridad")));
+        mvc.perform(get(ruta() + "/consulta").with(user(AGENTE))).andExpect(status().isConflict());
     }
     @Test void propietariosLargosEnVariasPaginasSinPerderElUltimo() throws Exception {
         var primera = participaciones.findByNaveIdOrderByIdAsc(nave.getId()).getFirst();
