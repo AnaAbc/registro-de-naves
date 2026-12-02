@@ -41,9 +41,9 @@ test('descarga PDF con sesion, nombre seguro y libera el recurso', async () => {
   const blob = { tipo: 'PDF de prueba' };
   const e = entorno({ ok: true, status: 200, headers: { get: () => 'application/pdf' }, blob: async () => blob });
   await e.click();
-  assert.equal(e.registro.url, '/api/naves/123/constancia');
+  assert.equal(e.registro.url, '/api/naves/123/constancia/consulta');
   assert.equal(e.registro.opciones.credentials, 'same-origin');
-  assert.equal(e.registro.enlace.download, 'constancia-registro-123.pdf');
+  assert.equal(e.registro.enlace.download, 'constancia-registro-123-consulta.pdf');
   assert.equal(e.registro.clics, 1); assert.equal(e.registro.retirado, true);
   e.registro.liberar(); assert.deepEqual(e.registro.revocadas, ['blob:prueba']);
   assert.equal(e.$('aviso-constancia').estado, 'libre'); assert.equal(e.$('btn-constancia').disabled, false);

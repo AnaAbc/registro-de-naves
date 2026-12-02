@@ -30,7 +30,7 @@ public class ConstanciaRegistroService {
         this.historial = historial; this.propietarios = propietarios; this.agentes = agentes;
         this.constancias = constancias; this.pdf = pdf;
     }
-    public record Descarga(byte[] contenido, String nombre, String hashSha256) {}
+    public record Descarga(byte[] contenido, String nombre, String hashSha256, long usuarioId) {}
 
     @Transactional
     public Descarga descargar(Long naveId, String correo) {
@@ -55,7 +55,8 @@ public class ConstanciaRegistroService {
         if (!hash(contenido).equals(constancia.getHashSha256())) {
             throw new ReglaDeNegocioException("No se pudo verificar la integridad de la constancia.");
         }
-        return new Descarga(contenido, "constancia-registro-" + naveId + ".pdf", constancia.getHashSha256());
+        return new Descarga(contenido, "constancia-registro-" + naveId + ".pdf", constancia.getHashSha256(),
+                usuario.getId());
     }
     private ConstanciaRegistro emitir(Nave nave, Tramite tramite) {
         var aprobacion = historial.lineaDeTiempo(tramite.getId()).stream()
